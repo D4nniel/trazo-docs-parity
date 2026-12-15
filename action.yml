@@ -1,0 +1,30 @@
+name: Trazo Docs Parity
+description: Check shell examples, inline commands and Markdown links across translations. Report only locations and counts.
+author: Trazo contributors
+branding:
+  icon: book-open
+  color: blue
+inputs:
+  source:
+    description: Reference Markdown file relative to the checked-out repository.
+    default: README.md
+  translations:
+    description: One Markdown file per line relative to the checked-out repository.
+    default: README.es.md
+  blocks:
+    description: Fenced code to compare. Choose shell, all or off.
+    default: shell
+  inline:
+    description: Inline code to compare. Choose commands, all or off.
+    default: commands
+  links:
+    description: Markdown destinations to compare. Choose local, all or off.
+    default: local
+outputs:
+  checked:
+    description: Number of translations compared.
+  differences:
+    description: Total number of differences across all translations.
+runs:
+  using: node24
+  main: action.mjs
